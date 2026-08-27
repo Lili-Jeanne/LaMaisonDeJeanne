@@ -8,9 +8,9 @@ n'importe quel hébergement statique (voir plus bas).
 
 ```
 index.html      → page d'arrivée : choix de la langue (Français / Nederlands / English)
-fr.html         → site complet en français
-en.html         → site complet en anglais
-nl.html         → site complet en néerlandais
+accueil.html    → site complet en français
+home.html       → site complet en anglais
+nl-home.html    → site complet en néerlandais
 css/style.css   → toute la mise en forme (couleurs, typographies, mise en page)
 js/script.js    → menu mobile, carrousel de la galerie, en-tête au scroll
 images/         → vos photos + quelques visuels de substitution restants (voir ci-dessous)
@@ -66,7 +66,7 @@ vous voulez que j'en ajoute une à la galerie.
 
 ### 2. Les coordonnées de contact
 
-Dans le pied de page de **chaque** fichier (`fr.html`, `en.html`, `nl.html`),
+Dans le pied de page de **chaque** fichier (`accueil.html`, `home.html`, `nl-home.html`),
 cherchez `À compléter` (ou `To be completed` / `In te vullen`) et remplacez :
 
 - l'email
