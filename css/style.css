@@ -203,6 +203,11 @@ img {
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
 }
 
+section[id],
+.footer-contact[id] {
+  scroll-margin-top: 110px;
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -926,6 +931,9 @@ img {
 .footer-contact {
   font-size: 0.95rem;
   line-height: 1.9;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(38, 36, 32, 0.12);
 }
 
 .footer-contact .placeholder {
