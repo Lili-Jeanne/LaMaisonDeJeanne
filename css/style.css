@@ -880,7 +880,7 @@ img {
   display: flex;
   flex-wrap: wrap;
   gap: 48px;
-  justify-content: space-between;
+  justify-content: center;
   align-items: flex-start;
 }
 
