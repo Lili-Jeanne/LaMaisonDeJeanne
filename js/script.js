@@ -33,6 +33,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* Aperçu agrandi des photos (lightbox) */
+  let lightboxEl, lightboxImg, activeGallery = null;
+
+  const ensureLightbox = () => {
+    if (lightboxEl) return;
+    lightboxEl = document.createElement("div");
+    lightboxEl.className = "lightbox";
+    lightboxEl.innerHTML = `
+      <button type="button" class="lightbox__close" aria-label="Fermer">&times;</button>
+      <button type="button" class="lightbox__arrow lightbox__arrow--prev" aria-label="Précédent">‹</button>
+      <img class="lightbox__img" alt="">
+      <button type="button" class="lightbox__arrow lightbox__arrow--next" aria-label="Suivant">›</button>
+    `;
+    document.body.appendChild(lightboxEl);
+    lightboxImg = lightboxEl.querySelector(".lightbox__img");
+
+    const close = () => {
+      lightboxEl.classList.remove("is-open");
+      activeGallery = null;
+    };
+    lightboxEl.querySelector(".lightbox__close").addEventListener("click", close);
+    lightboxEl.addEventListener("click", (e) => { if (e.target === lightboxEl) close(); });
+    lightboxEl.querySelector(".lightbox__arrow--prev").addEventListener("click", () => activeGallery?.show(activeGallery.index - 1));
+    lightboxEl.querySelector(".lightbox__arrow--next").addEventListener("click", () => activeGallery?.show(activeGallery.index + 1));
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxEl.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") activeGallery?.show(activeGallery.index - 1);
+      if (e.key === "ArrowRight") activeGallery?.show(activeGallery.index + 1);
+    });
+  };
+
+  const openLightbox = (galleryApi, i) => {
+    ensureLightbox();
+    activeGallery = galleryApi;
+    galleryApi.show(i);
+    lightboxImg.src = galleryApi.slides[galleryApi.index].querySelector("img").src;
+    lightboxEl.classList.add("is-open");
+  };
+
   /* Carrousel de la galerie "Découvrez l'âme de la maison" */
   document.querySelectorAll("[data-gallery]").forEach((gallery) => {
     const slides = Array.from(gallery.querySelectorAll(".gallery__slide"));
@@ -40,11 +80,17 @@ document.addEventListener("DOMContentLoaded", () => {
     let index = slides.findIndex((s) => s.classList.contains("is-active"));
     if (index < 0) index = 0;
 
+    const galleryApi = { slides, get index() { return index; } };
+
     const show = (i) => {
       slides[index].classList.remove("is-active");
       index = (i + slides.length) % slides.length;
       slides[index].classList.add("is-active");
+      if (activeGallery === galleryApi && lightboxImg) {
+        lightboxImg.src = slides[index].querySelector("img").src;
+      }
     };
+    galleryApi.show = show;
 
     gallery.querySelector(".gallery__arrow--prev")?.addEventListener("click", () => show(index - 1));
     gallery.querySelector(".gallery__arrow--next")?.addEventListener("click", () => show(index + 1));
@@ -53,6 +99,10 @@ document.addEventListener("DOMContentLoaded", () => {
     gallery.addEventListener("mouseenter", () => clearInterval(timer));
     gallery.addEventListener("mouseleave", () => {
       timer = setInterval(() => show(index + 1), 6000);
+    });
+
+    slides.forEach((slide, i) => {
+      slide.querySelector("img")?.addEventListener("click", () => openLightbox(galleryApi, i));
     });
   });
 
