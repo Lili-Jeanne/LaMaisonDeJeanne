@@ -18,13 +18,19 @@ document.addEventListener("DOMContentLoaded", () => {
       toggle.setAttribute("aria-expanded", String(isOpen));
       toggle.textContent = isOpen ? "✕" : "☰";
     });
-    links.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => {
-        links.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.textContent = "☰";
-      })
-    );
+    const closeMenu = () => {
+      links.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "☰";
+    };
+
+    links.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+
+    document.addEventListener("click", (e) => {
+      if (links.classList.contains("is-open") && !links.contains(e.target) && e.target !== toggle) {
+        closeMenu();
+      }
+    });
   }
 
   /* Carrousel de la galerie "Découvrez l'âme de la maison" */
