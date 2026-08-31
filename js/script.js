@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* Aperçu agrandi des photos (lightbox) */
-  let lightboxEl, lightboxImg, activeGallery = null;
+  let lightboxEl, lightboxImg, lightboxFrame, activeGallery = null;
 
   const ensureLightbox = () => {
     if (lightboxEl) return;
@@ -50,6 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
     document.body.appendChild(lightboxEl);
     lightboxImg = lightboxEl.querySelector(".lightbox__img");
+    lightboxFrame = lightboxEl.querySelector(".lightbox__frame");
 
     const close = () => {
       lightboxEl.classList.remove("is-open");
@@ -70,10 +71,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const openLightbox = (galleryApi, i) => {
     ensureLightbox();
     activeGallery = galleryApi;
+    lightboxEl.classList.remove("is-single");
+    lightboxFrame.classList.remove("lightbox__frame--natural");
     galleryApi.show(i);
     lightboxImg.src = galleryApi.slides[galleryApi.index].querySelector("img").src;
     lightboxEl.classList.add("is-open");
   };
+
+  /* Zoom sur les autres photos du site (hors carrousel), sans recadrage ni cadre imposé */
+  const openPhotoLightbox = (img) => {
+    ensureLightbox();
+    activeGallery = null;
+    lightboxEl.classList.add("is-single");
+    lightboxFrame.classList.add("lightbox__frame--natural");
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt || "";
+    lightboxEl.classList.add("is-open");
+  };
+
+  document.querySelectorAll(".ph img").forEach((img) => {
+    img.addEventListener("click", () => openPhotoLightbox(img));
+  });
 
   /* Carrousel de la galerie "Découvrez l'âme de la maison" */
   document.querySelectorAll("[data-gallery]").forEach((gallery) => {

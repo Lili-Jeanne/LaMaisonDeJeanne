@@ -172,6 +172,12 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 0.4s ease;
+}
+
+.ph:hover img {
+  transform: scale(1.06);
 }
 
 .ph-tag {
@@ -521,6 +527,11 @@ section[id],
   height: 100%;
   object-fit: cover;
   cursor: zoom-in;
+  transition: transform 0.4s ease;
+}
+
+.gallery__track:hover img {
+  transform: scale(1.06);
 }
 
 /* ---------- Lightbox photos ---------- */
@@ -558,6 +569,29 @@ section[id],
   border: 2px solid var(--color-primary);
   border-radius: 6px;
 }
+
+/* Photos hors carrousel : pas de recadrage ni de cadre imposé, taille naturelle de l'image */
+.lightbox__frame--natural {
+  display: inline-flex;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  box-shadow: none;
+}
+
+.lightbox__frame--natural .lightbox__img {
+  width: auto;
+  height: auto;
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox.is-single .lightbox__arrow { display: none; }
 
 .lightbox__close {
   position: absolute;
