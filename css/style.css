@@ -716,6 +716,7 @@ section[id],
 .reviews [class*="elfsight-app-"] {
   margin: 28px auto 0;
   max-width: 900px;
+  min-height: 260px;
 }
 
 /* ---------- Périgord : carte ---------- */
@@ -1196,4 +1197,5 @@ section[id],
   .gallery__arrow { width: 38px; }
   .gallery__arrow--prev { left: 6px; }
   .gallery__arrow--next { right: 6px; }
+  .lightbox__frame { aspect-ratio: 4 / 3.6; }
 }
