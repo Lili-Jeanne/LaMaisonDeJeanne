@@ -42,9 +42,11 @@ document.addEventListener("DOMContentLoaded", () => {
     lightboxEl.className = "lightbox";
     lightboxEl.innerHTML = `
       <button type="button" class="lightbox__close" aria-label="Fermer">&times;</button>
-      <button type="button" class="lightbox__arrow lightbox__arrow--prev" aria-label="Précédent">‹</button>
-      <img class="lightbox__img" alt="">
-      <button type="button" class="lightbox__arrow lightbox__arrow--next" aria-label="Suivant">›</button>
+      <div class="lightbox__frame">
+        <img class="lightbox__img" alt="">
+        <button type="button" class="lightbox__arrow lightbox__arrow--prev" aria-label="Précédent">‹</button>
+        <button type="button" class="lightbox__arrow lightbox__arrow--next" aria-label="Suivant">›</button>
+      </div>
     `;
     document.body.appendChild(lightboxEl);
     lightboxImg = lightboxEl.querySelector(".lightbox__img");
