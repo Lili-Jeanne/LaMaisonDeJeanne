@@ -221,7 +221,8 @@ section[id],
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 20px 0;
+  padding-top: 20px;
+  padding-bottom: 20px;
 }
 
 .nav__brand {
@@ -235,7 +236,7 @@ section[id],
 
 .nav__brand svg {
   width: auto;
-  height: 85px;
+  height: clamp(48px, 5vw, 90px);
 }
 
 .logo--dark {
@@ -253,7 +254,7 @@ section[id],
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 16px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -263,7 +264,7 @@ section[id],
 .nav__links a:not(.btn) {
   color: var(--color-cream);
   text-decoration: none;
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -276,6 +277,8 @@ section[id],
 
 .nav__links .btn {
   text-transform: none;
+  padding: 9px 18px;
+  font-size: 0.85rem;
 }
 
 .nav__lang {
@@ -374,13 +377,9 @@ section[id],
 }
 
 .landing__logo {
-  position: fixed;
-  top: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
   width: 208px;
   height: auto;
+  margin: 0 auto 28px;
 }
 
 .landing__logo svg {
@@ -1134,6 +1133,10 @@ section[id],
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
+  .nav__brand svg {
+    height: clamp(70px, 11vw, 100px);
+  }
+
   .nav__links {
     position: fixed;
     inset: 0 0 0 30%;
@@ -1186,4 +1189,11 @@ section[id],
   .availability { padding: 24px 16px; }
   .calendar-month__weekday { font-size: 0.65rem; }
   .calendar-day { font-size: 0.8rem; }
+
+  #photos .container { padding-left: 10px; padding-right: 10px; }
+  .gallery { padding: 8px; }
+  .gallery__track { aspect-ratio: 4 / 3.6; }
+  .gallery__arrow { width: 38px; }
+  .gallery__arrow--prev { left: 6px; }
+  .gallery__arrow--next { right: 6px; }
 }
