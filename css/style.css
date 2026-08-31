@@ -713,10 +713,41 @@ section[id],
 
 .reviews h2 { font-family: var(--font-body); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2rem); }
 
-.reviews [class*="elfsight-app-"] {
-  margin: 28px auto 0;
-  max-width: 900px;
-  min-height: 260px;
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 32px auto 0;
+  max-width: 1100px;
+  text-align: left;
+}
+
+.review-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(245, 241, 230, 0.25);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 0;
+}
+
+.review-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+.review-card footer {
+  font-size: 0.8rem;
+  opacity: 0.75;
+  font-style: normal;
+}
+
+.reviews__more {
+  margin-top: 32px;
+}
+
+@media (max-width: 900px) {
+  .reviews__grid { grid-template-columns: 1fr; }
 }
 
 /* ---------- Périgord : carte ---------- */
