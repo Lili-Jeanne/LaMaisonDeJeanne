@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lamaisondejeanne24.fr/sitemap.xml

@@ -713,6 +713,17 @@ section[id],
 
 .reviews h2 { font-family: var(--font-body); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2rem); }
 
+.reviews__widget {
+  margin: 28px auto 0;
+  max-width: 900px;
+  min-height: 260px;
+}
+
+.reviews__widget[hidden],
+.reviews__fallback[hidden] {
+  display: none;
+}
+
 .reviews__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1229,4 +1240,18 @@ section[id],
   .gallery__arrow--prev { left: 6px; }
   .gallery__arrow--next { right: 6px; }
   .lightbox__frame { aspect-ratio: 4 / 3.6; }
+}
+
+/* ---------- Bandeau promo ---------- */
+
+.promo-banner {
+  background: var(--color-accent);
+  color: var(--color-white);
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 16px;
 }

@@ -1,0 +1,77 @@
+# --- Redirections (301 = permanent, le référencement est transféré) ---
+
+# Page racine : navigateur en néerlandais ou anglais -> sa langue (302, non mis en cache).
+[[redirects]]
+  from = "/"
+  to = "/nl"
+  status = 302
+  force = true
+  conditions = {Language = ["nl"]}
+
+[[redirects]]
+  from = "/"
+  to = "/home"
+  status = 302
+  force = true
+  conditions = {Language = ["en"]}
+
+# Tous les autres visiteurs (dont Googlebot) -> version française.
+[[redirects]]
+  from = "/"
+  to = "/accueil"
+  status = 301
+  force = true
+
+# Ancienne URL néerlandaise -> nouvelle.
+[[redirects]]
+  from = "/nl-home.html"
+  to = "/nl"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nl-home"
+  to = "/nl"
+  status = 301
+  force = true
+
+# URLs avec extension -> URLs propres (évite les doublons).
+[[redirects]]
+  from = "/accueil.html"
+  to = "/accueil"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home.html"
+  to = "/home"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nl.html"
+  to = "/nl"
+  status = 301
+  force = true
+
+# --- Performance : cache navigateur ---
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"

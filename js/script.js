@@ -135,35 +135,49 @@ document.addEventListener("DOMContentLoaded", () => {
     const prevBtn = simulator.querySelector("[data-cal-prev]");
     const nextBtn = simulator.querySelector("[data-cal-next]");
 
-    // Périodes tarifaires (jour/mois, récurrentes chaque année) — voir css/style.css .pricing-table pour l'affichage de référence
-    const PERIODS = [
-      { from: [11, 19], to: [0, 4], rate: 120, wrap: true }, // 19 déc – 4 jan
-      { from: [1, 6], to: [2, 8], rate: 120 }, // 6 fév – 8 mars
-      { from: [5, 12], to: [5, 25], rate: 120 }, // 12 juin – 25 juin
-      { from: [5, 26], to: [8, 2], rate: 160 }, // 26 juin – 2 sept
-      { from: [8, 3], to: [8, 25], rate: 120 }, // 3 sept – 25 sept
-      { from: [9, 17], to: [10, 2], rate: 120 }, // 17 oct – 2 nov
-    ];
-    const DEFAULT_RATE = 95;
-    const CLEANING_FEE = 80;
-    const CLEANING_FEE_SHORT = 40;
-    const SHORT_STAY_NIGHTS = 3;
-
     const parseISODate = (value) => {
       const [y, m, d] = value.split("-").map(Number);
       return new Date(y, m - 1, d);
     };
 
+    // Grille tarifaire (dates réelles "AAAA-MM-JJ"). Chaque période va de "from" (inclus)
+    // à "to" (exclu) : "to" est la date d'arrivée de la période suivante, pas une nuit facturée.
+    const PERIODS = [
+      { from: "2026-09-19", to: "2026-09-26", rate: 120 },
+      { from: "2026-09-26", to: "2026-10-17", rate: 95 },
+      { from: "2026-10-17", to: "2026-10-31", rate: 120 },
+      { from: "2026-10-31", to: "2026-12-19", rate: 95 },
+      { from: "2026-12-19", to: "2027-01-02", rate: 120 },
+      { from: "2027-01-02", to: "2027-02-06", rate: 95 },
+      { from: "2027-02-06", to: "2027-03-06", rate: 120 },
+      { from: "2027-03-06", to: "2027-04-03", rate: 95 },
+      { from: "2027-04-03", to: "2027-05-08", rate: 120 },
+      { from: "2027-05-08", to: "2027-05-29", rate: 95 },
+      { from: "2027-05-29", to: "2027-06-25", rate: 120 },
+      { from: "2027-06-25", to: "2027-09-04", rate: 160 },
+      { from: "2027-09-04", to: "2027-10-02", rate: 120 },
+      { from: "2027-10-02", to: "2027-10-23", rate: 95 },
+      { from: "2027-10-23", to: "2027-11-06", rate: 120 },
+      { from: "2027-11-06", to: "2027-12-18", rate: 95 },
+      { from: "2027-12-18", to: "2028-01-08", rate: 120 },
+    ].map((p) => ({ from: parseISODate(p.from), to: parseISODate(p.to), rate: p.rate }));
+
+    // Au-delà de la dernière période, aucun tarif n'est encore défini : on bloque la réservation.
+    const SCHEDULE_END = PERIODS[PERIODS.length - 1].to;
+    const DEFAULT_RATE = 95;
+    const CLEANING_FEE = 80;
+    const CLEANING_FEE_SHORT = 40;
+    const SHORT_STAY_NIGHTS = 3;
+
     // Dates déjà réservées à bloquer dans le calendrier (format "AAAA-MM-JJ", dates réelles avec l'année, bornes incluses).
     // Pour ajouter une réservation : ajouter une ligne { from: "2026-09-10", to: "2026-09-17" },
     // Pour la retirer une fois terminée : supprimer la ligne correspondante.
     const BLOCKED_RANGES = [
-      { from: "2026-08-27", to: "2026-09-02" },
-      { from: "2026-09-12", to: "2026-09-19" },
+      { from: "2027-06-06", to: "2027-06-11" },
     ].map((r) => ({ from: parseISODate(r.from), to: parseISODate(r.to) }));
 
     const isBlocked = (date) =>
-      BLOCKED_RANGES.some((r) => date >= r.from && date <= r.to);
+      date >= SCHEDULE_END || BLOCKED_RANGES.some((r) => date >= r.from && date <= r.to);
 
     const hasBlockedBetween = (start, end) => {
       const cursor = new Date(start);
@@ -219,15 +233,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const t = I18N[lang] || I18N.fr;
 
     const getNightlyRate = (date) => {
-      const val = date.getMonth() * 100 + date.getDate();
-      for (const p of PERIODS) {
-        const start = p.from[0] * 100 + p.from[1];
-        const end = p.to[0] * 100 + p.to[1];
-        if (p.wrap ? val >= start || val <= end : val >= start && val <= end) {
-          return p.rate;
-        }
-      }
-      return DEFAULT_RATE;
+      const period = PERIODS.find((p) => date >= p.from && date < p.to);
+      return period ? period.rate : DEFAULT_RATE;
     };
 
     const sameDay = (a, b) => a && b && a.getTime() === b.getTime();
@@ -417,5 +424,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     renderAll();
+  }
+
+  /* Avis Google : bascule sur les 3 avis en dur si le widget Elfsight ne charge pas
+     (ex. bloqué par un ad-blocker sur mobile) */
+  const reviewsWidget = document.getElementById("elfsight-reviews");
+  const reviewsFallback = document.getElementById("reviews-fallback");
+  if (reviewsWidget && reviewsFallback) {
+    const widgetEl = reviewsWidget.querySelector('[class*="elfsight-app-"]');
+    const showFallback = () => {
+      reviewsWidget.hidden = true;
+      reviewsFallback.hidden = false;
+    };
+    const checkLoaded = () => {
+      if (!widgetEl || !widgetEl.hasChildNodes()) showFallback();
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            observer.disconnect();
+            setTimeout(checkLoaded, 5000);
+          }
+        });
+      }, { threshold: 0.1 });
+      observer.observe(reviewsWidget);
+    } else {
+      setTimeout(checkLoaded, 5000);
+    }
   }
 });
