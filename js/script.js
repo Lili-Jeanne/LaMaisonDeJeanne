@@ -174,6 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Pour la retirer une fois terminée : supprimer la ligne correspondante.
     const BLOCKED_RANGES = [
       { from: "2027-06-06", to: "2027-06-11" },
+      { from: "2027-07-24", to: "2027-07-31" },
     ].map((r) => ({ from: parseISODate(r.from), to: parseISODate(r.to) }));
 
     const isBlocked = (date) =>
